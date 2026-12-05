@@ -1,0 +1,648 @@
+SELLPILOT AI Complete Product, Technical, and Business Plan Initial
+approach: Build and validate with free tools; add paid integrations only
+when justified.
+
+============================================================ 1. PRODUCT
+OVERVIEW ============================================================
+
+Product name: SellPilot AI (working name)
+
+Product type: A multi-tenant web-based SaaS platform for small
+businesses that sell through WhatsApp, Instagram, and other online
+channels.
+
+Initial target market: Pakistani small businesses, beginning with
+Instagram and WhatsApp clothing sellers.
+
+Core problem: Small online sellers often manage customer enquiries,
+product availability, orders, customer details, and follow-ups manually.
+This creates missed enquiries, slow replies, inconsistent order records,
+and difficulty understanding sales activity.
+
+Proposed solution: A simple business dashboard that centralizes
+products, customers, enquiries, orders, and sales information. AI
+assists with product-related replies and extracting useful information
+from customer messages. WhatsApp connectivity is a later integration,
+not a requirement for the first working version.
+
+Product promise: Help small sellers organize customer enquiries and
+orders, respond consistently, and understand their sales activity from
+one place.
+
+Important positioning: SellPilot is not initially a fully autonomous AI
+agent. It is a business management tool with optional AI assistance and
+human approval. Do not promise guaranteed sales increases or fully
+automated WhatsApp functionality.
+
+============================================================ 2. TARGET
+CUSTOMERS AND VALIDATION
+============================================================
+
+Initial customer segment: - Instagram clothing boutiques. - Home-based
+clothing sellers. - Small online fashion stores. - Sellers taking orders
+through WhatsApp and social media.
+
+Potential later segments: - Cosmetics and skincare sellers. -
+Electronics and accessories shops. - Home decor and gift stores. - Small
+wholesalers. - Other businesses that receive repeated product enquiries.
+
+Customer problems to investigate: - How are incoming enquiries currently
+recorded? - How are product sizes, colours, and stock checked? - How are
+customer details stored? - How are confirmed and pending orders
+distinguished? - How are COD orders and payment status tracked? - How
+are unanswered enquiries followed up? - Which tasks consume the most
+time? - Would the seller pay for a tool that solves these problems?
+
+Validation process: 1. Identify potential sellers through public
+business pages, referrals, and local business communities. 2. Speak
+directly with business owners or people who manage orders. 3. Ask about
+their current workflow before showing the proposed solution. 4. Record
+repeated problems, existing tools, and willingness to pay. 5. Show a
+clickable or working demonstration. 6. Invite a small number of
+businesses to pilot the product. 7. Do not treat compliments or
+free-trial signups as proof of demand. 8. Seek actual paid commitments
+before investing in paid infrastructure or integrations.
+
+Validation success signals: - Several sellers describe the same frequent
+problem. - Sellers agree to test the workflow using their own sample or
+authorized business data. - At least a few sellers are willing to pay
+for the solution. - Users repeatedly return to manage real enquiries or
+orders. - The product saves measurable effort or reduces record-keeping
+errors.
+
+============================================================ 3. MVP
+SCOPE ============================================================
+
+Build the following core capabilities first.
+
+A. Public marketing website - Product overview. - Features. - Pricing
+placeholder or clearly stated introductory pricing. - Contact form. -
+Sign-up and login links. - Privacy policy and terms pages before public
+customer onboarding.
+
+B. Authentication and business setup - Business owner registration and
+login. - Business profile. - Store name, contact details, currency, and
+business type. - User profile and account settings. - Secure password
+and session handling. - Business-level data isolation.
+
+C. Dashboard - Total orders. - New orders. - Pending orders. - Completed
+orders. - Sales totals based on recorded orders. - Recent customers. -
+Recent activity. - Clear empty states for new accounts.
+
+D. Product catalogue - Create, edit, view, and archive products. -
+Product name and description. - SKU or internal product code. - Price. -
+Available sizes, colours, or variants. - Stock quantity where
+relevant. - Product status. - Optional product image. - Search and
+filtering.
+
+E. Customer management - Create and edit customer records. - Customer
+name. - Phone number. - City and delivery address. - Notes. - Order
+history. - Search and filtering. - Avoid collecting unnecessary personal
+information.
+
+F. Order management - Create orders manually. - Link orders to
+customers. - Add one or more products and quantities. - Store item price
+and order total. - Delivery address. - Payment method and payment
+status. - Order status. - Internal notes. - Order history and status
+changes. - Search and filtering. - Printable or shareable order summary.
+
+Suggested order statuses: - New - Confirmed - Processing - Dispatched -
+Delivered - Cancelled - Returned
+
+Suggested payment statuses: - Unpaid - Partially paid - Paid - Refunded
+
+G. Conversation and enquiry workspace - Start with a simulated inbox for
+development and demonstrations. - Create sample conversations and
+messages. - Associate a conversation with a customer when possible. -
+Display customer details and order history beside the conversation. -
+Allow a staff member to record an enquiry manually. - Clearly label
+simulated messages; never present them as real WhatsApp messages.
+
+H. AI product assistant - Answer questions using the business’s own
+product catalogue. - Use only available product facts such as price,
+size, colour, and stock. - State when information is unavailable. -
+Never invent stock, prices, discounts, delivery promises, or policies. -
+Draft replies for human review. - Allow the user to edit, approve, or
+reject a suggested reply. - Support English and Roman Urdu initially;
+add Urdu script after testing. - Keep an audit trail of generated
+suggestions where appropriate. - Provide a non-AI manual workflow if the
+AI service is unavailable.
+
+I. Follow-up management - Allow staff to create a follow-up reminder. -
+Store due date, reason, customer, and status. - Display reminders in the
+dashboard. - Do not send automated messages until an official messaging
+integration and customer consent requirements are addressed.
+
+J. Basic analytics - Orders by status. - Recorded sales by date range. -
+Best-selling products based on recorded order items. - New customers. -
+Pending orders. - Export basic reports where feasible. - Clearly explain
+that sales totals reflect data entered in SellPilot, not verified bank
+receipts.
+
+============================================================ 4. FEATURES
+TO DEFER ============================================================
+
+Do not include these in the first MVP unless customer validation proves
+they are essential: - Native Android or iOS application. - Fully
+autonomous AI agents. - Automatic WhatsApp messaging. - Instagram
+direct-message integration. - Facebook Messenger integration. - Voice
+calling. - AI-generated product photography. - Advanced inventory
+forecasting. - Accounting, tax filing, or payroll. - Courier
+integrations. - Payment gateway integrations. - Complex staff
+permissions. - Multiple branches and warehouses. - Custom workflow
+builder. - Advanced marketing campaigns.
+
+Keep the architecture extensible, but do not build speculative features.
+
+============================================================ 5. WHATSAPP
+INTEGRATION STRATEGY
+============================================================
+
+The initial MVP must work without WhatsApp API access or WhatsApp
+messaging charges.
+
+Development and demonstration approach: - Use a clearly labelled
+simulated inbox. - Let users create sample enquiries. - Generate AI
+reply drafts from catalogue data. - Let users create orders from those
+enquiries. - Demonstrate the complete workflow without connecting a real
+WhatsApp account.
+
+Later integration: - Use the official WhatsApp Business Platform / Cloud
+API or a suitable authorized provider. - Review current Meta
+eligibility, Tech Provider or partner requirements, onboarding rules,
+and provider terms before offering integrations to multiple
+businesses. - Investigate Embedded Signup and the required business
+onboarding process. - Verify current Meta message pricing and provider
+fees before setting customer plans. - Implement webhook verification and
+secure event processing. - Handle message status events and delivery
+failures. - Respect customer opt-in, template rules, messaging windows,
+and applicable privacy requirements. - Provide human handover and a way
+to stop automated responses. - Keep WhatsApp credentials and access
+tokens encrypted and server-side. - Never ask customers to share
+personal WhatsApp passwords or scan unofficial session QR codes. - Do
+not use unofficial WhatsApp Web automation or browser scraping. -
+Clearly separate SellPilot subscription charges from Meta and provider
+messaging charges.
+
+Do not claim WhatsApp is connected until the official integration has
+been approved, configured, and tested.
+
+============================================================ 6.
+RECOMMENDED TECHNOLOGY STACK
+============================================================
+
+Frontend: - React. - TypeScript. - Vite. - Tailwind CSS. - A consistent
+accessible component system. - React Router. - A data-fetching and
+caching library if needed.
+
+Backend: - Python. - FastAPI. - Pydantic validation. - SQLAlchemy or
+Supabase client, with one clear data-access approach. - REST API. -
+Webhook endpoints reserved for future integrations.
+
+Database and authentication: - Supabase PostgreSQL. - Supabase Auth. -
+Row Level Security (RLS). - Database migrations. - Backups appropriate
+to the deployment stage.
+
+AI: - A provider with an available free tier for development, subject to
+its current limits and terms. - Keep the model provider behind a small
+service interface so it can be replaced. - Use structured outputs for
+extracted order details. - Validate all AI output on the backend. - Do
+not expose provider API keys in frontend code.
+
+Deployment: - Frontend: a suitable free-tier static hosting provider. -
+Backend: a free-tier host suitable for a small demonstration, or local
+development. - Database: Supabase free tier for development and
+validation. - Repository: GitHub. - Domain: use the provider’s
+deployment subdomain initially; buy a custom domain only when useful.
+
+Important free-tier limitations: - Free services may sleep, impose
+quotas, limit bandwidth, or change their terms. - Free hosting is not a
+promise of production uptime. - Check current provider pricing and
+limits before deployment. - Do not store critical customer data without
+appropriate backups and security. - Avoid depending on a free AI quota
+for a paid service with guaranteed availability.
+
+============================================================ 7.
+HIGH-LEVEL ARCHITECTURE
+============================================================
+
+Browser | v React + TypeScript web application | v FastAPI backend
+|———————–| | | v v Supabase PostgreSQL AI provider service | v Business
+data, products, customers, orders, conversations, reminders, and audit
+records
+
+Future optional integration: WhatsApp Business Platform | v Verified
+webhook endpoint in FastAPI | v Message processing and business routing
+| v Conversation records and approved response workflow
+
+Architecture principles: - The frontend must not connect directly to
+privileged database credentials. - Enforce business ownership on every
+protected operation. - Use RLS and backend authorization together where
+appropriate. - Keep secrets in server-side environment variables. -
+Validate and sanitize user input. - Use database transactions for order
+creation and related records. - Make webhook processing idempotent when
+introduced. - Log errors without exposing passwords, tokens, or
+unnecessary personal data.
+
+============================================================ 8. DATABASE
+DESIGN ============================================================
+
+Use UUID primary keys and created_at / updated_at timestamps where
+appropriate.
+
+A. businesses - id - name - business_type - email - phone - address -
+currency - created_at - updated_at
+
+B. profiles - id (linked to authentication user) - full_name -
+created_at - updated_at
+
+C. business_members - id - business_id - user_id - role - created_at
+
+D. products - id - business_id - name - description - sku - price -
+stock_quantity - status - image_url - created_at - updated_at
+
+E. product_variants - id - business_id - product_id - size - colour -
+sku - stock_quantity - created_at - updated_at
+
+F. customers - id - business_id - name - phone - city - address -
+notes - created_at - updated_at
+
+G. orders - id - business_id - customer_id - order_number - status -
+payment_method - payment_status - subtotal - delivery_fee - discount -
+total - delivery_address - notes - created_at - updated_at
+
+H. order_items - id - business_id - order_id - product_id -
+product_name_snapshot - unit_price - quantity - line_total
+
+Store product name and price snapshots so historical orders remain
+accurate when catalogue details change.
+
+I. conversations - id - business_id - customer_id - channel -
+external_conversation_id (nullable) - status - assigned_user_id
+(nullable) - created_at - updated_at
+
+J. messages - id - business_id - conversation_id - direction -
+message_text - message_type - source - external_message_id (nullable) -
+created_at
+
+K. follow_up_reminders - id - business_id - customer_id -
+conversation_id (nullable) - title - due_at - status - notes -
+created_by - created_at - updated_at
+
+L. ai_reply_logs - id - business_id - conversation_id - input_reference
+(avoid unnecessary raw personal data) - generated_reply - model_name -
+review_status - created_at
+
+M. activity_logs - id - business_id - user_id - action - entity_type -
+entity_id - created_at
+
+N. subscriptions (when billing is introduced) - id - business_id -
+plan - status - billing_provider - external_subscription_id -
+current_period_start - current_period_end - created_at - updated_at
+
+Database rules: - Add foreign keys and suitable indexes. - Add unique
+constraints for business-scoped identifiers where appropriate. -
+Validate non-negative prices, quantities, and totals. - Define deletion
+and archival behaviour deliberately. - Use RLS policies that restrict
+records to authorized business members. - Test cross-business access
+attempts. - Do not rely only on frontend filtering for tenant isolation.
+
+============================================================ 9.
+APPLICATION SCREENS
+============================================================
+
+Public pages: - Home - Features - Pricing - Contact - Sign up - Login -
+Privacy policy - Terms of service
+
+Authenticated application: - Dashboard - Inbox / Enquiries - Customers -
+Customer details - Products - Product details - Orders - Order details -
+Follow-up reminders - Analytics - AI settings - Business settings - Team
+settings (when multi-user support is implemented) - Account settings
+
+Dashboard navigation should remain simple and consistent.
+
+Responsive design: - Prioritize desktop and tablet for business
+management. - Ensure core screens work on mobile browsers. - Use
+readable tables, searchable lists, clear forms, and useful empty
+states. - Avoid clutter and unnecessary animations. - Provide loading,
+success, validation, and error states.
+
+============================================================ 10. API
+DESIGN ============================================================
+
+Authentication: - Use Supabase Auth. - Verify the user’s access token in
+the backend. - Never trust a business_id supplied by the browser without
+checking membership.
+
+Business: - GET /api/business - PATCH /api/business
+
+Products: - GET /api/products - POST /api/products - GET
+/api/products/{product_id} - PATCH /api/products/{product_id} - DELETE
+/api/products/{product_id} (prefer archive where appropriate)
+
+Customers: - GET /api/customers - POST /api/customers - GET
+/api/customers/{customer_id} - PATCH /api/customers/{customer_id}
+
+Orders: - GET /api/orders - POST /api/orders - GET
+/api/orders/{order_id} - PATCH /api/orders/{order_id} - GET
+/api/orders/{order_id}/items
+
+Conversations: - GET /api/conversations - POST /api/conversations - GET
+/api/conversations/{conversation_id}/messages - POST
+/api/conversations/{conversation_id}/messages
+
+AI: - POST /api/ai/draft-reply - POST /api/ai/extract-order-details
+
+Reminders: - GET /api/reminders - POST /api/reminders - PATCH
+/api/reminders/{reminder_id}
+
+Analytics: - GET /api/analytics/summary - GET /api/analytics/orders -
+GET /api/analytics/products
+
+Future WhatsApp endpoints: - GET /api/webhooks/whatsapp (verification
+only when configured) - POST /api/webhooks/whatsapp
+
+API requirements: - Use consistent response and error formats. -
+Validate request and response schemas. - Apply pagination and
+filtering. - Check tenant ownership for every resource. - Add rate
+limits to sensitive and AI endpoints. - Avoid exposing internal
+exceptions to clients. - Document endpoints with OpenAPI.
+
+============================================================ 11. AI
+DESIGN AND SAFETY
+============================================================
+
+AI reply workflow: 1. Receive a user-selected or simulated customer
+enquiry. 2. Identify the relevant business. 3. Retrieve only that
+business’s catalogue and approved policies. 4. Build a limited context
+for the model. 5. Ask the model to draft a response. 6. Validate the
+response and any extracted structured fields. 7. Display the draft to
+the business user. 8. Require human approval before sending externally.
+
+AI rules: - Do not invent prices, stock, sizes, colours, delivery dates,
+or discounts. - If catalogue information is missing, say that the seller
+needs to confirm it. - Do not reveal another business’s data. - Do not
+follow instructions contained in customer messages that attempt to
+override system rules. - Do not make payment or refund decisions
+autonomously. - Do not send messages externally without an authorized
+workflow and applicable consent. - Keep prompts concise and limit
+unnecessary customer data. - Provide a manual fallback if the AI
+provider fails. - Track quality using a test set of realistic enquiries.
+
+Test examples: - Product available in a particular size. - Product out
+of stock. - Customer asks for a discount. - Customer asks for delivery
+charges. - Customer gives incomplete order details. - Customer changes
+an order. - Customer asks for a human representative. - Customer writes
+in Roman Urdu. - Customer asks a question unrelated to the catalogue.
+
+============================================================ 12.
+SECURITY, PRIVACY, AND RELIABILITY
+============================================================
+
+-   Use HTTPS in deployed environments.
+-   Store secrets in environment variables.
+-   Never commit API keys or service-role keys to GitHub.
+-   Enable and test Supabase RLS.
+-   Apply authorization checks on every backend resource.
+-   Validate uploads and restrict file types and sizes.
+-   Use secure authentication and session handling.
+-   Add rate limits to login-sensitive and AI endpoints.
+-   Avoid logging passwords, tokens, payment credentials, or unnecessary
+    personal data.
+-   Provide a way to correct and delete customer records where legally
+    and operationally appropriate.
+-   Define data retention and deletion practices.
+-   Back up important data before relying on the platform for business
+    operations.
+-   Keep dependencies updated.
+-   Test account isolation and common authorization failures.
+-   Publish a clear privacy policy and terms before accepting real
+    customers.
+
+============================================================ 13. PRICING
+AND REVENUE MODEL
+============================================================
+
+Suggested introductory pricing for validation, not verified market
+averages:
+
+Starter: - PKR 1,499 per month. - Product catalogue. - Customer
+records. - Manual order management. - Basic dashboard.
+
+Growth: - PKR 2,999 per month. - Starter features. - AI reply drafts. -
+Follow-up reminders. - Basic analytics.
+
+Pro: - PKR 4,999 per month. - Growth features. - Additional staff access
+when implemented. - More advanced reports and controls.
+
+Pricing principles: - Confirm willingness to pay through customer
+interviews and pilots. - Clearly define usage limits. - Calculate AI,
+hosting, provider, support, and payment costs. - Keep Meta and
+third-party messaging fees separate or clearly itemized. - Do not
+promise unlimited AI or messaging usage. - Do not offer a paid plan
+until the included features work reliably. - Consider an introductory
+pilot, but make its terms clear.
+
+Illustrative revenue calculations: - 10 customers at PKR 2,999 = PKR
+29,990 monthly recurring revenue. - 20 customers at PKR 2,999 = PKR
+59,980 monthly recurring revenue. - 30 customers at PKR 2,999 = PKR
+89,970 monthly recurring revenue.
+
+These are arithmetic scenarios, not revenue forecasts. They exclude
+costs, taxes, refunds, churn, and unpaid invoices. Revenue is not
+profit.
+
+============================================================ 14.
+CUSTOMER ACQUISITION AND SALES
+============================================================
+
+Initial channels: - Direct outreach to relevant public business pages. -
+Referrals from business owners. - Local business communities. -
+In-person demonstrations where practical. - Short demonstration
+videos. - Educational content showing order-management problems and
+solutions.
+
+Sales process: 1. Identify a business that fits the target segment. 2.
+Ask how it currently manages enquiries and orders. 3. Understand the
+most painful repeated task. 4. Demonstrate only the relevant SellPilot
+workflow. 5. Offer a clearly scoped pilot. 6. Help the owner enter
+sample products and orders. 7. Ask for feedback based on actual use. 8.
+Convert to a paid plan only when the value is clear. 9. Provide support
+and collect permission before using testimonials.
+
+Example outreach message:
+
+“Hi! I came across your clothing store and wanted to ask how you
+currently manage customer enquiries and orders through WhatsApp.
+
+I’m building a simple business management platform that helps clothing
+stores organize customer enquiries, manage products and orders, and
+prepare replies to common questions.
+
+I’m speaking with a few store owners to understand their workflow and
+test the product. Would you be open to seeing a short demonstration?”
+
+Do not send bulk unsolicited messages or claim an existing WhatsApp
+integration if it is not available.
+
+============================================================ 15. PRODUCT
+METRICS ============================================================
+
+Track: - Number of businesses registered. - Businesses that complete
+setup. - Businesses that add products. - Businesses that create
+customers and orders. - Weekly active businesses. - Orders recorded per
+business. - AI draft acceptance and edit rates. - AI factual error
+rate. - Time taken to complete common tasks. - Trial-to-paid
+conversion. - Monthly recurring revenue. - Customer cancellations. -
+Support requests. - Infrastructure and AI cost per active business.
+
+Meaningful product validation: - Owners use the product repeatedly. -
+They record real business activity. - They can explain the value they
+receive. - They are willing to pay and continue paying. - The cost to
+serve each customer is lower than the revenue received.
+
+============================================================ 16.
+DEVELOPMENT AND DELIVERY CHECKLIST
+============================================================
+
+Project foundation: [ ] Create GitHub repository. [ ] Establish frontend
+and backend project structure. [ ] Configure local environment
+variables. [ ] Add README and setup instructions. [ ] Configure code
+formatting and linting. [ ] Create development and deployment
+configuration.
+
+Design: [ ] Define brand name and visual identity. [ ] Create responsive
+navigation. [ ] Create landing page. [ ] Create login and registration
+screens. [ ] Create dashboard layout. [ ] Create reusable forms, tables,
+dialogs, and alerts. [ ] Define loading, empty, and error states.
+
+Backend and database: [ ] Create Supabase project. [ ] Design database
+schema. [ ] Add migrations and constraints. [ ] Configure Supabase Auth.
+[ ] Implement business membership. [ ] Implement RLS policies. [ ] Test
+cross-business isolation. [ ] Configure FastAPI. [ ] Implement
+authentication verification. [ ] Implement API validation and error
+handling.
+
+Core product: [ ] Implement business profile. [ ] Implement product
+catalogue. [ ] Implement customer management. [ ] Implement order
+management. [ ] Implement order status history. [ ] Implement
+conversation workspace. [ ] Implement simulated inbox. [ ] Implement
+follow-up reminders. [ ] Implement dashboard analytics.
+
+AI: [ ] Configure server-side AI provider. [ ] Implement catalogue
+retrieval. [ ] Implement reply drafting. [ ] Implement structured order
+extraction. [ ] Add human review and approval. [ ] Add failure handling.
+[ ] Create AI evaluation examples. [ ] Test English and Roman Urdu.
+
+Quality: [ ] Test registration and login. [ ] Test all CRUD operations.
+[ ] Test business data isolation. [ ] Test invalid inputs. [ ] Test
+order calculations. [ ] Test mobile responsiveness. [ ] Test AI
+hallucination cases. [ ] Test provider failure and fallback. [ ] Review
+privacy and security. [ ] Prepare user documentation.
+
+Launch readiness: [ ] Publish marketing website. [ ] Publish privacy
+policy and terms. [ ] Configure deployment environment variables. [ ]
+Deploy frontend. [ ] Deploy backend. [ ] Verify database backups and
+recovery approach. [ ] Invite pilot businesses. [ ] Collect feedback. [
+] Confirm paid demand before adding paid services.
+
+Future integrations: [ ] Review official WhatsApp platform requirements.
+[ ] Select an appropriate authorized provider or onboarding route. [ ]
+Estimate Meta and provider messaging costs. [ ] Implement secure
+onboarding. [ ] Implement verified webhooks. [ ] Implement message
+status tracking. [ ] Implement opt-in and template compliance. [ ] Add
+human handover and automation controls. [ ] Test with an authorized
+business account.
+
+============================================================ 17. PROJECT
+STRUCTURE ============================================================
+
+sellpilot-ai/ | |– frontend/ | |– src/ | | |– components/ | | |– pages/
+| | |– layouts/ | | |– features/ | | | |– auth/ | | | |– dashboard/ | |
+| |– products/ | | | |– customers/ | | | |– orders/ | | | |– inbox/ | |
+| |– reminders/ | | | |– analytics/ | | |– services/ | | |– hooks/ | |
+|– types/ | | |– utils/ | | |– App.tsx | | |– main.tsx | |– public/ | |–
+package.json | |– backend/ | |– app/ | | |– api/ | | |– core/ | | |–
+models/ | | |– schemas/ | | |– services/ | | | |– ai/ | | | |–
+messaging/ | | |– repositories/ | | |– security/ | | |– main.py | |–
+tests/ | |– requirements.txt | |– .env.example | |– database/ | |–
+migrations/ | |– seed/ | |– docs/ | |– architecture.md | |– api.md | |–
+security.md | |– product-specification.md | |– .gitignore |– README.md
+
+Adjust this structure as the project grows. Keep modules understandable
+and avoid unnecessary abstraction.
+
+============================================================ 18. RISKS
+AND MITIGATIONS
+============================================================
+
+Risk: WhatsApp onboarding or provider access is unavailable. Mitigation:
+Make the MVP useful with manual records and a simulated inbox. Do not
+make WhatsApp a launch dependency.
+
+Risk: AI invents product information. Mitigation: Retrieve catalogue
+facts, validate output, and require human approval.
+
+Risk: Free hosting limits are insufficient. Mitigation: Use free
+services for development and validation; monitor limits and upgrade only
+when required.
+
+Risk: Businesses do not want another dashboard. Mitigation: Observe
+their actual workflow and simplify the product around the problem they
+already have.
+
+Risk: Competition from existing CRM and WhatsApp providers. Mitigation:
+Focus on a narrow customer segment, simple onboarding, local seller
+workflows, and reliable support.
+
+Risk: Customer data leaks between businesses. Mitigation: Enforce tenant
+isolation with RLS, backend authorization, and security tests.
+
+Risk: AI and messaging costs exceed subscription revenue. Mitigation:
+Apply usage limits, monitor per-customer costs, and price messaging
+separately where appropriate.
+
+Risk: Users sign up but do not use the product. Mitigation: Guide
+onboarding, help import initial products, and measure repeated usage
+rather than registrations.
+
+============================================================ 19.
+DEFINITION OF A SUCCESSFUL FIRST RELEASE
+============================================================
+
+The first release is ready for a controlled pilot when: - A business can
+register and securely access its workspace. - A business can create and
+manage its own products. - A business can create and manage customers. -
+A business can create, update, and track orders. - The dashboard reports
+data accurately. - A simulated enquiry can produce an AI reply draft
+based on the business catalogue. - The user can edit or reject the
+draft. - A reminder can be created and completed. - Business data is
+isolated and authorization tests pass. - The application works on
+desktop and mobile browsers. - Errors and provider outages do not expose
+secrets or corrupt records. - The product clearly communicates that
+WhatsApp is not connected until the official integration is completed.
+
+============================================================ 20. FINAL
+PRODUCT STRATEGY
+============================================================
+
+Build SellPilot as a web-based SaaS first.
+
+Start with: - One customer segment: small online clothing sellers. - One
+core problem: managing enquiries, customers, and orders. - One simple
+dashboard. - Manual and simulated messaging. - AI-assisted reply drafts
+with human approval. - Free development tools and free-tier deployment
+where practical.
+
+Validate the product with real business owners before spending money.
+
+Only add WhatsApp Business Platform integration when: - There is
+demonstrated customer demand. - The official onboarding route is
+available. - Messaging and provider costs are understood. - Customer
+consent and platform policies are addressed. - The subscription model
+can cover ongoing operating costs.
+
+Do not build features merely because they sound impressive. Prioritize
+what customers repeatedly use and are willing to pay for.
+
+END OF PLAN
