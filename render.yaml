@@ -5,13 +5,11 @@ services:
     plan: free
     branch: main
     dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    dockerContext: .
     autoDeployTrigger: checksPass
     healthCheckPath: /health
     envVars:
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_PUBLISHABLE_KEY
-        sync: false
-      - key: FRONTEND_ORIGIN
         sync: false
