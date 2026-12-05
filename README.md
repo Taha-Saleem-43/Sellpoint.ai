@@ -35,3 +35,11 @@ Each account owns one shop. FastAPI forwards the caller's access token. PostgreS
 Run `npm run build` from `frontend`. From `database`, run `npm ci` then `node --test workspace.test.mjs`. The database test applies the migration to embedded PostgreSQL with a local Supabase Auth fixture.
 
 The full product roadmap is in `plan.txt`. The simulated inbox supports editable English and Roman Urdu catalogue templates and reply review. Follow-ups appear on the dashboard until completed. Live AI generation, external messaging and public deployment are pending.
+
+## Branches and delivery
+
+Branch from an up-to-date `main` into `feat/<topic>`, `fix/<topic>`, or `ci/<topic>`. Open a pull request into `main`. Squash-merge once Frontend, API, Database and API container pass. Revert a bad change with a pull request.
+
+CI builds the frontend and records a sample order in mobile Chromium, tests API authentication and order validation, runs PostgreSQL isolation and transaction tests, then starts the API container and checks its health. Pull requests use sample data.
+
+Passing changes on `main` publish the sample shop to [GitHub Pages](https://taha-saleem-43.github.io/Sellpoint.ai/) and the API image to `ghcr.io/taha-saleem-43/sellpoint.ai/api:<full-commit-sha>`. The Pages build runs in sample mode. The image reads Supabase configuration at startup. A free Render API service can be provisioned from `render.yaml` and tracks verified main revisions. Live account access needs Supabase, applied migrations and an authenticated frontend deployment.
