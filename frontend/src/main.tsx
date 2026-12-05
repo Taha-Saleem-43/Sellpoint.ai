@@ -11,8 +11,11 @@ type Order = {id:string; customer_id:string; status:string; total:number; create
 export type Workspace = { business:Business|null; products:Product[]; customers:Customer[]; orders:Order[]; enquiries:Enquiry[]; reminders:Reminder[] }
 const empty:Workspace = {business:null, products:[], customers:[], orders:[], enquiries:[], reminders:[]}
 const env = import.meta.env
-const auth = env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY
-  ? createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY) : null
+const hosted = (window as Window & {sellPilotConfig?:{url:string;key:string}}).sellPilotConfig
+const authUrl = hosted?.url || env.VITE_SUPABASE_URL
+const authKey = hosted?.key || env.VITE_SUPABASE_PUBLISHABLE_KEY
+const auth = authUrl && authKey ? createClient(authUrl, authKey) : null
+const apiUrl = hosted ? window.location.origin : env.VITE_API_URL || 'http://127.0.0.1:8000'
 const statuses = ['New','Confirmed','Processing','Dispatched','Delivered','Cancelled','Returned']
 const money = (amount:number) => new Intl.NumberFormat('en-PK',{style:'currency',currency:'PKR',maximumFractionDigits:2}).format(amount)
 const sample:Workspace = {
@@ -68,7 +71,7 @@ function Desk({demo,token,exit}:{demo:boolean;token?:string;exit:()=>Promise<voi
   const [revision,setRevision] = useState(0)
   const [lines,setLines] = useState(1)
   async function request(path:string,method='GET',body?:unknown){
-    const response = await fetch((env.VITE_API_URL || 'http://127.0.0.1:8000')+'/api/'+path,{
+    const response = await fetch(apiUrl+'/api/'+path,{
       method,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body),
     })
     if(!response.ok) throw Error('Request failed ('+response.status+'). Check your connection and entered details.')
