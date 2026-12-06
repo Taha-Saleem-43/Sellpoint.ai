@@ -48,6 +48,19 @@ jobs:
           cache-dependency-path: backend/requirements.txt
       - run: pip install -r backend/requirements.txt
       - run: python -m unittest discover -s backend/tests -v
+      - name: Validate Cloudflare Worker package
+        run: |
+          pip install uv==0.13.13
+          npm ci --prefix frontend
+          npm run build --prefix frontend
+          uv run --locked pywrangler sync
+          npx --yes wrangler@4.171.0 deploy --dry-run
+          tar -czf "$RUNNER_TEMP/worker-dependencies.tar.gz" python_modules
+      - uses: actions/upload-artifact@v4
+        with:
+          name: worker-dependencies
+          path: ${{ runner.temp }}/worker-dependencies.tar.gz
+          retention-days: 3
 
   database:
     name: Database
