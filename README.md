@@ -34,7 +34,7 @@ Each account owns one shop. FastAPI forwards the caller's access token. PostgreS
 
 Run `npm run build` from `frontend`. From `database`, run `npm ci` then `node --test workspace.test.mjs`. The database test applies the migration to embedded PostgreSQL with a local Supabase Auth fixture.
 
-The full product roadmap is in `plan.txt`. The simulated inbox supports editable English and Roman Urdu catalogue templates and reply review. Follow-ups appear on the dashboard until completed. Live AI generation, external messaging and public deployment are pending.
+The full product roadmap is in `plan.txt`. Sellers can edit and archive products, track payment status, and inspect the recorded items and status changes for an order. The Cloudflare inbox uses Workers AI to classify an enquiry and composes a reviewable English or Roman Urdu draft from catalogue facts. The template and manual reply options also work offline in the sample shop. Follow-ups appear on the dashboard until completed.
 
 ## Branches and delivery
 
@@ -42,4 +42,6 @@ Branch from an up-to-date `main` into `feat/<topic>`, `fix/<topic>`, or `ci/<top
 
 CI builds the frontend and records a sample order in mobile Chromium, tests API authentication and order validation, runs PostgreSQL isolation and transaction tests, then starts the API container and checks its health. Pull requests use sample data.
 
-Passing changes on `main` publish the sample shop to [GitHub Pages](https://taha-saleem-43.github.io/Sellpoint.ai/) and a full-stack image to `ghcr.io/taha-saleem-43/sellpoint.ai/api:<full-commit-sha>`. The Pages build runs in sample mode. The image serves the frontend and API together and reads the Supabase URL and publishable key at startup. The free Render service defined in `render.yaml` tracks verified main revisions. Live accounts require applied Supabase migrations and the service URL configured in Supabase Auth.
+Passing changes on `main` publish the sample shop to [GitHub Pages](https://taha-saleem-43.github.io/Sellpoint.ai/) and a full-stack image to `ghcr.io/taha-saleem-43/sellpoint.ai/api:<full-commit-sha>`.
+
+The authenticated deployment uses Cloudflare Workers with static assets and the FastAPI application. Use a clean checkout on Linux, run `npm ci --prefix frontend`, `npm run build --prefix frontend`, then `uv run --locked pywrangler deploy` from the repository root. Set the deployed origin as the Supabase Auth site URL. The Worker reads its public Supabase settings from `wrangler.jsonc` and scopes database operations to the signed-in seller. It uses the account’s Workers AI binding for draft suggestions.
