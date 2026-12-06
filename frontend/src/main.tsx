@@ -48,6 +48,12 @@ function App(){
     const form = new FormData(event.currentTarget)
     const credentials = {email:String(form.get('email')),password:String(form.get('password'))}
     try {
+      const submitter=(event.nativeEvent as SubmitEvent).submitter
+      if(submitter instanceof HTMLButtonElement && submitter.value==='link'){
+        const {error}=await auth.auth.signInWithOtp({email:credentials.email,options:{emailRedirectTo:window.location.origin}})
+        setMessage(error?.message ?? 'Check your inbox for your sign-in link.')
+        return
+      }
       const {error} = register ? await auth.auth.signUp(credentials) : await auth.auth.signInWithPassword(credentials)
       setMessage(error?.message ?? (register ? 'Check your email to confirm your account.' : ''))
     } catch { setMessage('Could not reach the sign-in service.') }
@@ -63,7 +69,9 @@ function App(){
     <article><h2>{register?'Create an account':'Welcome back'}</h2>
     {auth ? <form onSubmit={login}><label>Email<input name="email" type="email" required/></label>
     <label>Password<input name="password" type="password" required autoComplete={register?'new-password':'current-password'}/></label>
-    <button>{register?'Register':'Sign in'}</button><button className="quiet" type="button" onClick={()=>{setRegister(!register);setMessage('')}}>{register?'Use an existing account':'Create an account'}</button></form>
+    <button>{register?'Register':'Sign in'}</button>
+    <button type="submit" className="quiet" value="link" formNoValidate>Email me a sign-in link</button>
+    <button className="quiet" type="button" onClick={()=>{setRegister(!register);setMessage('')}}>{register?'Use an existing account':'Create an account'}</button></form>
     : <p>Explore the sample shop to try recording an order. Account access requires a configured Supabase project.</p>}
     <p role="status">{message}</p></article></section></main>
 }
