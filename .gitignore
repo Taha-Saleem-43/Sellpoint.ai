@@ -5,3 +5,8 @@ __pycache__/
 .env
 .env.local
 *.tsbuildinfo
+.wrangler/
+.python_modules/
+.dev.vars
+.venv-workers/
+python_modules/

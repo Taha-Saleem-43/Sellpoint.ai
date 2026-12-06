@@ -47,6 +47,14 @@ class OrderStatus(BaseModel):
     status: Status
 
 
+class Payment(BaseModel):
+    payment_status: Literal["Unrecorded", "Unpaid", "Partially paid", "Paid", "Refunded"]
+
+
+class CatalogueEdit(Product):
+    archived: bool
+
+
 async def database(credentials: HTTPAuthorizationCredentials = Depends(HTTPBearer())):
     url = os.getenv("SUPABASE_URL")
     key = os.getenv("SUPABASE_PUBLISHABLE_KEY")
@@ -103,7 +111,8 @@ async def create_business(data: Named, db: DB):
 async def workspace(db: DB):
     business = await shop(db)
     tables = {"products": "name,id", "customers": "name,id", "orders": "created_at.desc,id",
-              "enquiries": "created_at.desc,id", "reminders": "due_at,id"}
+              "enquiries": "created_at.desc,id", "reminders": "due_at,id",
+              "order_history": "recorded_at.desc,id", "order_items": "order_id,product_id"}
     result = {"business": business, **{table: [] for table in tables}}
     if business:
         for table, sort in tables.items():
@@ -202,3 +211,13 @@ async def review_enquiry(row_id: UUID, data: Review, db: DB):
 @app.patch("/api/reminders/{row_id}")
 async def complete_reminder(row_id: UUID, data: Completion, db: DB):
     return await change_record(db, "reminders", row_id, data.model_dump())
+
+
+@app.patch("/api/products/{row_id}")
+async def edit_product(row_id: UUID, data: CatalogueEdit, db: DB):
+    return await change_record(db, "products", row_id, data.model_dump(mode="json"))
+
+
+@app.patch("/api/orders/{row_id}/payment")
+async def record_payment(row_id: UUID, data: Payment, db: DB):
+    return await change_record(db, "orders", row_id, data.model_dump())

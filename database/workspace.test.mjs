@@ -17,6 +17,7 @@ test('owner isolation, atomic order capture and historical prices', async () => 
     `)
     await db.exec(await readFile(new URL('./migrations/001_seller_workspace.sql', import.meta.url),'utf8'))
     await db.exec(await readFile(new URL('./migrations/002_seller_followups.sql', import.meta.url),'utf8'))
+    await db.exec(await readFile(new URL('./migrations/003_payment_history.sql', import.meta.url),'utf8'))
     const [owner, other, shop, buyer, product] = Array.from({length:5},()=>crypto.randomUUID())
     await db.query('insert into auth.users values ($1),($2)',[owner,other])
     await db.exec('set role authenticated')
@@ -30,6 +31,10 @@ test('owner isolation, atomic order capture and historical prices', async () => 
     const record = (items, tenant=business, customer=customers.rows[0].id) =>
       db.query('select record_order($1,$2,$3)',[tenant,customer,JSON.stringify(items)])
     await record(lines)
+    await db.query("update orders set payment_status='Paid'")
+    await db.query("update orders set payment_status='Paid'")
+    assert.equal((await db.query('select id from order_history')).rows.length,2)
+    await assert.rejects(db.query("update order_history set status='Returned'"))
     await db.query('update products set price=30 where id=$1',[lines[0].product_id])
     assert.equal((await db.query('select total from orders')).rows[0].total,'75.45')
     assert.equal((await db.query('select unit_price from order_items')).rows[0].unit_price,'25.15')
@@ -42,7 +47,7 @@ test('owner isolation, atomic order capture and historical prices', async () => 
     await db.query("update enquiries set review='Approved',reply='PKR 30'")
     await db.query("update reminders set completed=true")
     await login(other)
-    for (const table of ['businesses','customers','products','order_items','orders','enquiries','reminders']){
+    for (const table of ['businesses','customers','products','order_items','orders','enquiries','reminders','order_history']){
       assert.equal((await db.query('select * from '+table)).rows.length,0)
     }
     await assert.rejects(record(lines))
