@@ -2,14 +2,18 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createClient, type Session } from '@supabase/supabase-js'
 import './style.css'
+import {Catalogue} from './Catalogue'
 import {Followups, type Enquiry, type Reminder} from './Followups'
 
 type Business = {id:string; name:string}
 type Product = Business & { price:number; archived:boolean }
 type Customer = Business & { phone:string }
-type Order = {id:string; customer_id:string; status:string; total:number; created_at:string}
-export type Workspace = { business:Business|null; products:Product[]; customers:Customer[]; orders:Order[]; enquiries:Enquiry[]; reminders:Reminder[] }
-const empty:Workspace = {business:null, products:[], customers:[], orders:[], enquiries:[], reminders:[]}
+type Order = {id:string; customer_id:string; status:string; payment_status:string; total:number; created_at:string}
+type History = {id:string;order_id:string;status:string;payment_status:string;recorded_at:string}
+type Line = {order_id:string;product_id:string;product_name:string;unit_price:number;quantity:number}
+export type Workspace = { business:Business|null; products:Product[]; customers:Customer[]; orders:Order[]; enquiries:Enquiry[]; reminders:Reminder[]; order_history:History[]; order_items:Line[] }
+export type DeskProps = {data:Workspace; busy:boolean; save:(path:string,body:Record<string,unknown>,updated:Workspace,method?:string)=>Promise<boolean>}
+const empty:Workspace = {business:null, products:[], customers:[], orders:[], enquiries:[], reminders:[], order_history:[], order_items:[]}
 const env = import.meta.env
 const hosted = (window as Window & {sellPilotConfig?:{url:string;key:string}}).sellPilotConfig
 const authUrl = hosted?.url || env.VITE_SUPABASE_URL
@@ -24,7 +28,9 @@ const sample:Workspace = {
   business:{id:'sample',name:'Marigold Studio'},
   products:[{id:'kurta',name:'Embroidered lawn kurta',price:3450,archived:false}],
   customers:[{id:'buyer',name:'Sample customer',phone:''}],
-  orders:[{id:'sample-order',customer_id:'buyer',status:'Confirmed',total:3450,created_at:new Date().toISOString()}],
+  orders:[{id:'sample-order',customer_id:'buyer',status:'Confirmed',payment_status:'Unpaid',total:3450,created_at:new Date().toISOString()}],
+  order_history:[{id:'sample-event',order_id:'sample-order',status:'Confirmed',payment_status:'Unpaid',recorded_at:new Date().toISOString()}],
+  order_items:[{order_id:'sample-order',product_id:'kurta',product_name:'Embroidered lawn kurta',quantity:1,unit_price:3450}],
 }
 
 function App(){
@@ -42,6 +48,12 @@ function App(){
     const form = new FormData(event.currentTarget)
     const credentials = {email:String(form.get('email')),password:String(form.get('password'))}
     try {
+      const submitter=(event.nativeEvent as SubmitEvent).submitter
+      if(submitter instanceof HTMLButtonElement && submitter.value==='link'){
+        const {error}=await auth.auth.signInWithOtp({email:credentials.email,options:{emailRedirectTo:window.location.origin}})
+        setMessage(error?.message ?? 'Check your inbox for your sign-in link.')
+        return
+      }
       const {error} = register ? await auth.auth.signUp(credentials) : await auth.auth.signInWithPassword(credentials)
       setMessage(error?.message ?? (register ? 'Check your email to confirm your account.' : ''))
     } catch { setMessage('Could not reach the sign-in service.') }
@@ -57,7 +69,9 @@ function App(){
     <article><h2>{register?'Create an account':'Welcome back'}</h2>
     {auth ? <form onSubmit={login}><label>Email<input name="email" type="email" required/></label>
     <label>Password<input name="password" type="password" required autoComplete={register?'new-password':'current-password'}/></label>
-    <button>{register?'Register':'Sign in'}</button><button className="quiet" type="button" onClick={()=>{setRegister(!register);setMessage('')}}>{register?'Use an existing account':'Create an account'}</button></form>
+    <button>{register?'Register':'Sign in'}</button>
+    <button type="submit" className="quiet" value="link" formNoValidate>Email me a sign-in link</button>
+    <button className="quiet" type="button" onClick={()=>{setRegister(!register);setMessage('')}}>{register?'Use an existing account':'Create an account'}</button></form>
     : <p>Explore the sample shop to try recording an order. Account access requires a configured Supabase project.</p>}
     <p role="status">{message}</p></article></section></main>
 }
@@ -111,16 +125,35 @@ function Desk({demo,token,exit}:{demo:boolean;token?:string;exit:()=>Promise<voi
       if(new Set(items.map(i=>i.product_id)).size!==items.length){setError('Choose each product once and adjust its quantity.');return}
       const customer_id=String(values.get('customer'))
       const total=items.reduce((sum,line)=>sum+Math.round(data.products.find(p=>p.id===line.product_id)!.price*100)*line.quantity,0)/100
-      ok=await save('orders',{customer_id,items},{...data,orders:[{id,customer_id,status:'New',created_at:new Date().toISOString(),total},...data.orders]})
+      const created_at=new Date().toISOString()
+      const order={id,customer_id,status:'New',payment_status:'Unrecorded',created_at,total}
+      const snapshots=items.map(item=>{
+        const product=data.products.find(p=>p.id===item.product_id)!
+        return {...item,order_id:id,product_name:product.name,unit_price:product.price}
+      })
+      ok=await save('orders',{customer_id,items},{...data,orders:[order,...data.orders],order_items:[...data.order_items,...snapshots],
+        order_history:[{...order,id:crypto.randomUUID(),order_id:id,recorded_at:created_at},...data.order_history]})
     }
     if(ok){form.reset();setLines(1)}
   }
   const products=data.products.filter(p=>!p.archived)
   const orders=data.orders
+  function changeOrder(order:Order,field:'status'|'payment_status',value:string){
+    const updated={...order,[field]:value}
+    void save('orders/'+order.id+(field==='payment_status'?'/payment':''),{[field]:value},{...data,
+      orders:orders.map(row=>row.id===order.id?updated:row),
+      order_history:[{...updated,id:crypto.randomUUID(),order_id:order.id,recorded_at:new Date().toISOString()},...data.order_history]},'PATCH')
+  }
   const orderList=(rows:Order[])=>rows.length ? rows.map(o=><div className="row" key={o.id}><div><strong>{data.customers.find(c=>c.id===o.customer_id)?.name}</strong><small>{new Date(o.created_at).toLocaleDateString()} · {o.id.slice(0,8)}</small></div><b>{money(o.total)}</b>
     <select aria-label={'Status for order '+o.id} value={o.status} disabled={busy} onChange={e=>{
-      const status=e.target.value;void save('orders/'+o.id,{status},{...data,orders:orders.map(row=>row.id===o.id?{...row,status}:row)},'PATCH')
-    }}>{statuses.map(s=><option key={s}>{s}</option>)}</select></div>) : <p>No recorded orders yet.</p>
+      changeOrder(o,'status',e.target.value)
+    }}>{statuses.map(s=><option key={s}>{s}</option>)}</select>
+    <label>Payment<select value={o.payment_status} disabled={busy} onChange={e=>changeOrder(o,'payment_status',e.target.value)}>
+      {['Unrecorded','Unpaid','Partially paid','Paid','Refunded'].map(s=><option key={s}>{s}</option>)}</select></label>
+    <details><summary>Items and history</summary>
+      {data.order_items.filter(item=>item.order_id===o.id).map(item=><p key={item.product_id}>{item.quantity} × {item.product_name} · {money(item.unit_price)} each</p>)}
+      {data.order_history.filter(event=>event.order_id===o.id).map(event=><p key={event.id}>{new Date(event.recorded_at).toLocaleString()} · {event.status} · {event.payment_status}</p>)}
+    </details></div>) : <p>No recorded orders yet.</p>
   return <div className="shell"><aside><div className="brand">SellPilot <small>AI</small></div>
     <nav>{['Overview','Products','Customers','Orders','Inbox','Follow-ups'].map(t=><button key={t} aria-current={t===tab?'page':undefined} onClick={()=>{setTab(t);setLines(1)}}>{t}</button>)}</nav>
     <button className="exit" onClick={()=>exit().catch(e=>setError(e.message))}>{demo?'Leave sample shop':'Sign out'}</button></aside>
@@ -133,7 +166,8 @@ function Desk({demo,token,exit}:{demo:boolean;token?:string;exit:()=>Promise<voi
       ['Customers',data.customers.length]
     ].map(([label,value])=><article key={label}><small>{label}</small><h2>{value}</h2></article>)}</section>
     <article><h2>Recent orders</h2>{orderList(orders.slice(0,5))}</article><Followups {...{data,busy,save,tab}}/></>:
-    tab==='Inbox'||tab==='Follow-ups'?<Followups key={tab} {...{data,busy,save,tab}}/>:<>
+    tab==='Inbox'||tab==='Follow-ups'?<Followups key={tab} {...{data,busy,save,tab}} generate={demo?undefined:async(enquiry_id,product_id,language)=>
+      (await request('ai/draft-reply','POST',{enquiry_id,product_id,language})).reply}/>:<>
     <article><h2>{tab==='Orders'?'Record an order':tab==='Products'?'Add a product':'Add a customer'}</h2>
     <form key={tab} onSubmit={submit}>{tab==='Orders'?<>
       <label>Customer<select name="customer" required>{data.customers.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
@@ -146,7 +180,7 @@ function Desk({demo,token,exit}:{demo:boolean;token?:string;exit:()=>Promise<voi
     {tab==='Products'?<label>Price in PKR<input name="price" type="number" min="0" max="9999999999.99" step=".01" required/></label>:<label>Phone (optional)<input type="tel" name="phone" maxLength={40}/></label>}</>}
     <button disabled={busy||(tab==='Orders'&&(!products.length||!data.customers.length))}>Save {tab==='Orders'?'order':tab==='Products'?'product':'customer'}</button></form></article>
     <article><h2>{tab==='Orders'?'Order register':tab==='Products'?'Catalogue':'Customer list'}</h2>
-    {tab==='Orders'?orderList(orders):tab==='Products'?(products.length?products.map(p=><div className="row" key={p.id}><strong>{p.name}</strong><b>{money(p.price)}</b></div>):<p>Your catalogue is empty.</p>):
+    {tab==='Orders'?orderList(orders):tab==='Products'?<Catalogue {...{data,busy,save}}/>:
     (data.customers.length?data.customers.map(c=><div className="row" key={c.id}><strong>{c.name}</strong><span>{c.phone}</span></div>):<p>No customers yet.</p>)}</article></>}</>}</main></div>
 }
 createRoot(document.getElementById('root')!).render(<App/>)

@@ -8,13 +8,16 @@ type Props = {
   tab:string
   data:Workspace
   busy:boolean
+  generate?:(enquiry:string,product:string,language:string)=>Promise<string>
   save:(path:string,body:Record<string,unknown>,updated:Workspace,method?:string)=>Promise<boolean>
 }
 
-function ReplyEditor({data,busy,save,enquiry}:{enquiry:Enquiry} & Omit<Props,'tab'>){
+function ReplyEditor({data,busy,save,enquiry,generate}:{enquiry:Enquiry} & Omit<Props,'tab'>){
   const [reply,setReply]=useState('')
   const [productId,setProduct]=useState('')
   const [language,setLanguage]=useState('English')
+  const [generating,setGenerating]=useState(false)
+  const [notice,setNotice]=useState('')
   const product=data.products.find(p=>p.id===productId && !p.archived)
   function draft(){
     if(!product) return
@@ -31,13 +34,21 @@ function ReplyEditor({data,busy,save,enquiry}:{enquiry:Enquiry} & Omit<Props,'ta
     <option value="">Choose a product</option>{data.products.filter(p=>!p.archived).map(p=><option key={p.id} value={p.id}>{p.name}</option>)}
   </select></label><label>Language<select value={language} onChange={e=>setLanguage(e.target.value)}>
     <option>English</option><option>Roman Urdu</option></select></label></div>
-    <button disabled={!product||busy} onClick={draft} className="quiet">Use catalogue template</button>
+    {generate&&<button disabled={!product||busy||generating} onClick={async()=>{
+      if(!product) return
+      setGenerating(true);setNotice('')
+      try{setReply(await generate(enquiry.id,product.id,language))}
+      catch{setNotice('AI drafting is unavailable. Use the catalogue template or write a reply.')}
+      finally{setGenerating(false)}
+    }}>{generating?'Preparing draft…':'Draft with AI'}</button>}
+    {notice&&<p role="status">{notice}</p>}
+    <button disabled={!product||busy||generating} onClick={draft} className="quiet">Use catalogue template</button>
     <label>Reply for review<textarea maxLength={2000} value={reply} onChange={e=>setReply(e.target.value)}/></label>
     <div><button disabled={!reply.trim()||busy} onClick={()=>review('Approved')}>Approve reply</button>{' '}
     <button disabled={busy} className="quiet" onClick={()=>review('Rejected')}>Reject</button></div></div>
 }
 
-export function Followups({data,busy,save,tab}:Props){
+export function Followups({data,busy,save,tab,generate}:Props){
   const inbox=tab==='Inbox'
   async function create(event:FormEvent<HTMLFormElement>){
     event.preventDefault()
@@ -62,7 +73,7 @@ export function Followups({data,busy,save,tab}:Props){
     {!inbox&&<label>Due time (local)<input type="datetime-local" name="due" required/></label>}
     <button disabled={busy}>{inbox?'Save enquiry':'Save reminder'}</button></form>:<p>Add a customer to get started.</p>}</article>}
     {inbox?(data.enquiries.length?data.enquiries.map(e=><article key={e.id}><small>{e.review}</small><h2>{name(e.customer_id)}</h2>
-    <p>{e.message}</p>{e.review==='Open'?<ReplyEditor {...{data,save,busy,enquiry:e}}/>:<p>{e.reply}</p>}</article>):<p>No simulated enquiries yet.</p>):
+    <p>{e.message}</p>{e.review==='Open'?<ReplyEditor {...{data,save,busy,enquiry:e,generate}}/>:<p>{e.reply}</p>}</article>):<p>No simulated enquiries yet.</p>):
     <article><h2>{tab==='Overview'?'Upcoming follow-ups':'Follow-up list'}</h2>
     {(tab==='Overview'?reminders.filter(r=>!r.completed).slice(0,5):reminders).map(r=><div key={r.id} className="row"><div><strong>{r.title}</strong>
     <small>{name(r.customer_id)} · {new Date(r.due_at).toLocaleString()}</small></div>
